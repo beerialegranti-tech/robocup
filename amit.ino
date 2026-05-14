@@ -60,6 +60,11 @@ const long intervalOff = 35;
 
 void setup()
 {
+  pinMode(LS0, OUTPUT);
+  pinMode(LS1, OUTPUT);
+  pinMode(RS0, OUTPUT);
+  pinMode(RS1, OUTPUT);
+
   digitalWrite(LS0, HIGH);
   digitalWrite(LS1, LOW);
 
@@ -95,8 +100,8 @@ void forward()
   digitalWrite(in1, LOW);
   digitalWrite(in2, HIGH);
 
-  digitalWrite(in3, LOW);
-  digitalWrite(in4, HIGH);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
   
   lastFunction = 0;
 
@@ -123,7 +128,7 @@ void right()
 
   // Serial.print("right");
  leftSpeed = speed;
- rightSpeed = speed;
+ rightSpeed = 0;
 
   digitalWrite(in1, LOW);
   digitalWrite(in2, HIGH);
@@ -141,14 +146,14 @@ void left()
 
   // Serial.print("left");
 
- leftSpeed = slowSpeed;
+ leftSpeed = 0;
  rightSpeed = speed;
 
-  digitalWrite(in1, HIGH);
-  digitalWrite(in2, LOW);
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
 
-  digitalWrite(in3, LOW);
-  digitalWrite(in4, HIGH);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
 
 lastFunction = 2;
 
@@ -221,18 +226,6 @@ void loop()
 {
 
  
-  
-    Serial.print(" ");
-    Serial.print(digitalRead(LS));
-    Serial.print(" ");
-    Serial.print(digitalRead(MS));
-    Serial.print(" ");
-    Serial.print(digitalRead(RS));
-    Serial.print(" ");
-    Serial.print(leftSpeed);
-    Serial.print(" ");
-    Serial.println(rightSpeed);
-  
 
 
   if (digitalRead(LS) == HIGH && digitalRead(MS) == LOW && digitalRead(RS) == HIGH)
@@ -253,7 +246,7 @@ void loop()
   if (digitalRead(LS) == LOW && digitalRead(MS) == LOW && digitalRead(RS) == LOW)
   {
 
-    stop();
+   // stop();
     // 2. Read LGreeUn Photodiodes
     digitalWrite(LS2, HIGH);
     digitalWrite(LS3, HIGH);
@@ -298,7 +291,18 @@ void loop()
     }
   }
 
-   
+  /*
+    Serial.print(" ");
+    Serial.print(digitalRead(LS));
+    Serial.print(" ");
+    Serial.print(digitalRead(MS));
+    Serial.print(" ");
+    Serial.print(digitalRead(RS));
+    Serial.print(" ");
+    Serial.print(leftSpeed);
+    Serial.print(" ");
+    Serial.println(rightSpeed);
+  */
 
   unsigned long currentMillis = millis();
   if(isOn == false){
